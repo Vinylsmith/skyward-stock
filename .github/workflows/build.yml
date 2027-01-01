@@ -118,6 +118,7 @@ jobs:
           chmod +x tools/skyward tools/skyward-pack tools/system-init
           mkdir -p stock
           curl -fL "https://vinylsmith.dynv6.net/Recovery/stock/recovery.img" -o stock/recovery.img
+          curl -fL "https://vinylsmith.dynv6.net/Recovery/stock/boot.img" -o stock/boot.img
           echo "version=S916BXXS8DYI3" >> "$GITHUB_OUTPUT"
       - name: Pack the recovery
         id: pack
@@ -128,7 +129,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then version="$GITHUB_REF_NAME"; else version="${GITHUB_SHA::7}"; fi
           name="skyward-$version-$DEVICE-$STOCK"
           mkdir out
-          tools/skyward-pack recovery --stock stock/recovery.img --binary tools/skyward --system-init tools/system-init \
+          tools/skyward-pack recovery  --os-version-of stock/boot.img --stock stock/recovery.img --binary tools/skyward --system-init tools/system-init \
             --config "devices/$DEVICE.toml" --font resources/fonts/KirkMono-Regular.ttf --mono resources/fonts/KirkMono-Regular.ttf \
             --mono-license resources/fonts/KirkMono-OFL.txt --out "out/$name.img"
           echo "name=$name" >> "$GITHUB_OUTPUT"
