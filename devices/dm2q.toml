@@ -87,15 +87,15 @@ permissive = ["recovery", "adbd", "su", "kernel"]
 [wlan]
 modules = ["wlan_firmware_service", "qca_cld3_qca6490"]
 firmware_partition = "apnhlos"
-helpers = [
-    { path = "/vendor/bin/qrtr-ns", args = ["-f"] },
-    { path = "/vendor/bin/cnss-daemon", args = ["-n", "-l"], opens = ["libqti-perfd-client.so"] },
-]
-writes = [
-    { path = "/dev/ipa", value = "1", wait_ms = 1000 },
-    { path = "/sys/kernel/cnss/fs_ready", value = "1", wait_ms = 8000 },
-    { path = "/dev/wlan", value = "ON" },
-]
+#helpers = [
+#    { path = "/vendor/bin/qrtr-ns", args = ["-f"] },
+#    { path = "/vendor/bin/cnss-daemon", args = ["-n", "-l"], opens = ["libqti-perfd-client.so"] },
+#]
+#writes = [
+#    { path = "/dev/ipa", value = "1", wait_ms = 1000 },
+#    { path = "/sys/kernel/cnss/fs_ready", value = "1", wait_ms = 8000 },
+#    { path = "/dev/wlan", value = "ON" },
+#]
 power_save = false
 interface = "wlan0"
 supplicant = "/vendor/bin/hw/wpa_supplicant"
