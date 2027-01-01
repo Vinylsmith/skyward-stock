@@ -87,10 +87,10 @@ permissive = ["recovery", "adbd", "su", "kernel"]
 [wlan]
 modules = ["wlan_firmware_service", "qca_cld3_qca6490"]
 firmware_partition = "apnhlos"
-writes = [
-    { path = "/sys/kernel/cnss/fs_ready", value = "1", wait_ms = 2000 },
-    { path = "/dev/wlan", value = "ON" },
-]
+#writes = [
+#    { path = "/sys/kernel/cnss/fs_ready", value = "1", wait_ms = 2000 },
+#    { path = "/dev/wlan", value = "ON" },
+#]
 power_save = false
 interface = "wlan0"
 supplicant = "/vendor/bin/hw/wpa_supplicant"
