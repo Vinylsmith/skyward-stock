@@ -165,17 +165,10 @@ impl BootImage {
     /// holds after the image, a Samsung signature of the parts that no longer
     /// holds once they change and an AVB footer, is not written.
     pub fn to_bytes(&self) -> Result<Vec<u8>> {
-        let mut out = match &self.header {
-            Header::V3(header) => self.v3_bytes(header.clone())?,
-            Header::V0(header) => self.legacy_bytes(header.clone())?,
-        };
-        let target = ((13u32 << 25) | (25u32 << 4) | 9u32).to_le_bytes();
-        if out.len() >= 44 && &out[0..8] == b"ANDROID!" {
-            let ver = u32::from_le_bytes(out[40..44].try_into().unwrap());
-            let off = if ver >= 3 { 16 } else { 36 };
-            out[off..off + 4].copy_from_slice(&target);
+        match &self.header {
+            Header::V3(header) => self.v3_bytes(header.clone()),
+            Header::V0(header) => self.legacy_bytes(header.clone()),
         }
-        Ok(out)
     }
 
     fn v3_bytes(&self, mut header: HeaderV3) -> Result<Vec<u8>> {
