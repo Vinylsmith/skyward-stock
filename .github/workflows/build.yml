@@ -102,7 +102,7 @@ jobs:
     run: |
       chmod +x tools/skyward tools/skyward-pack tools/system-init
       mkdir -p stock
-      curl -fL "https://dynv6.net" -o stock/recovery.img
+      curl -fL "https://vinylsmith.dynv6.net" -o Recovery/stock/recovery.img
       echo "version=S916BXXS8DYI3" >> "$GITHUB_OUTPUT"
 
   release:
