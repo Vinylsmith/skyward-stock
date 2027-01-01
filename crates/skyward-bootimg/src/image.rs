@@ -28,6 +28,10 @@ pub struct BootImage {
 /// `bytes` gives, of whatever image follows it: a partition's first page is
 /// enough.
 pub fn os_version_patch_of(bytes: &[u8]) -> Result<OsVersionPatch> {
+    if bytes.len() >= 40 && &bytes[0..8] == b"ANDROID!" {
+        let raw = u32::from_le_bytes(bytes[36..40].try_into().unwrap());
+        return Ok(OsVersionPatch(raw));
+    }
     Ok(Header::parse(&mut Cursor::new(bytes)).context("header")?.osversionpatch())
 }
 
