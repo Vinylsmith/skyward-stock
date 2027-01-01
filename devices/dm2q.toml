@@ -66,10 +66,6 @@ protected = [
 ]
 writable = ["super", "boot", "dtbo", "prism", "recovery", "cache", "userdata", "metadata", "misc", "vbmeta"]
 
-[releases]
-repository = "Vinylsmith/skyward-fox"
-tag = "dm2q-"
-
 [wipe]
 data_casefold = true
 data_made_here = true
