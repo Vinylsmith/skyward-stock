@@ -85,7 +85,7 @@ permissive = ["recovery", "adbd", "su", "kernel"]
 
 # WLAN: QCA6490-Modul des S23+ (aus deiner lsmod-Ausgabe)
 [wlan]
-modules = ["rfkill", "wlan_firmware_service", "qca_cld3_qca6490"]
+modules = ["wlan_firmware_service", "qca_cld3_qca6490"]
 firmware_partition = "apnhlos"
 helpers = [
     { path = "/vendor/bin/qrtr-ns", args = ["-f"] },
