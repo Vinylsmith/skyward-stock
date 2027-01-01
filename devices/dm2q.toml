@@ -102,5 +102,7 @@ writes = [
 ]
 power_save = false
 interface = "wlan0"
-supplicant = "/skyward/bin/wpa_supplicant"
+supplicant = "/vendor/bin/hw/wpa_supplicant"
+libraries = ["/system/lib64", "/vendor/lib64"]
+service = "android.hardware.wifi.supplicant.ISupplicant/default"
 probe = "http://gstatic.com"
