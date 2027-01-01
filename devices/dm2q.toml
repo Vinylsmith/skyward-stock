@@ -37,6 +37,11 @@ partition = "apnhlos"
 # Deaktiviert, da SPU/Gatekeeper-Offsets speziell für SM8550 ausgemessen werden müssten
 [secure_processor]
 enabled = false
+partition = "persist"
+folder = "secnvm"
+records = []
+made = ["/mnt/vendor/spunvm"]
+app = "sp_keymaster"
 
 [partitions]
 mounted = []
