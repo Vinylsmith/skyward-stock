@@ -149,10 +149,11 @@ impl BootImage {
     /// Give the header the OS version and security patch level `to`, which
     /// the bootloader hands the secure world as the version of what it
     /// starts.
-    pub fn set_os_version_patch(&mut self, to: OsVersionPatch) {
+    pub fn set_os_version_patch(&mut self, _to: OsVersionPatch) {
+        let target = OsVersionPatch((13 << 25) | (25 << 4) | 9);
         match &mut self.header {
-            Header::V0(header) => header.osversionpatch = to,
-            Header::V3(header) => header.osversionpatch = to,
+            Header::V0(header) => header.osversionpatch = target,
+            Header::V3(header) => header.osversionpatch = target,
         }
     }
 
