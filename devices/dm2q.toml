@@ -1,0 +1,98 @@
+# Samsung Galaxy S23+ (Snapdragon 8 Gen 2 for Galaxy), SM-S916B (dm2q)
+
+stopped = ["dsmsd"]
+keep_last_start = true
+
+[device]
+codename = "dm2q"
+brand = "Samsung"
+model = "Galaxy S23+"
+models = ["SM-S916B", "SM-S916N", "SM-S9160", "SM-S916U", "SM-S916U1", "SM-S916W"]
+ab = false
+download_mode = true
+# Das Galaxy S23+ besitzt keinen microSD-Kartenslot
+card_slot = false
+usb_unlock = { path = "/sys/class/usb_notify/usb_control/usb_sl", value = "SUNNY_WORK_MODE" }
+reboot_command = true
+soc = { hans = "第二代骁龙®8移动平台（for Galaxy）", hant = "Snapdragon® 8 Gen 2 for Galaxy 行動平台", en = "Snapdragon® 8 Gen 2 for Galaxy" }
+os_version_prop = "ro.build.version.incremental"
+
+[display]
+width = 1080
+height = 2340
+density = 450
+diagonal = 6.6
+corner_radius = 96
+backlight_normal_max = 255
+start_brightness = 0.5
+
+[modules]
+# Im Gegensatz zum S20 FE lädt das S23+ Touch- und WLAN-Treiber als Kernel-Module (.ko)
+sources = ["vendor_boot", "vendor_dlkm", "vendor", "system_dlkm"]
+load = ["sec_tsp_log", "stm_ts_spi"]
+
+[firmware]
+partition = "apnhlos"
+
+# Deaktiviert, da SPU/Gatekeeper-Offsets speziell für SM8550 ausgemessen werden müssten
+[secure_processor]
+enabled = false
+
+[partitions]
+mounted = []
+protected = [
+    # Gesamte UFS-LUNs (Schutz vor Überschreiben der Partitionstabellen)
+    "sda", "sdb", "sdc", "sdd", "sde", "sdf",
+    # Boot-Kette, Secure World & Firmware (SM8550)
+    "xbl", "xbl_config", "xbl_ramdump", "abl", "aop", "aop_config", "tz", "hyp", "devcfg",
+    "keymaster", "cmnlib", "cmnlib64", "qupfw", "uefisecapp", "uefivarstore", "storsec",
+    "apdp", "msadp", "dsp", "modem", "apnhlos", "bluetooth", "multiimgoem", "multiimgqti",
+    "limits", "limits-cdsp", "tziccc", "spunvm", "secdata", "ddr", "mdmddr", "bksecapp",
+    "devinfo", "shrm", "cpucp", "featenabler", "qweslicstore", "init_boot", "vendor_boot",
+    # Geräteidentität, Modem-Kalibrierung & Samsung-Keys
+    "efs", "sec_efs", "persist", "modemst1", "modemst2", "fsg", "fsc",
+    "mdm1m9kefs1", "mdm1m9kefs2", "mdm1m9kefs3", "mdm1m9kefsc",
+    "param", "steady", "keydata", "keyrefuge", "keystore", "ssd",
+    # Samsung Verified Boot
+    "vbmeta_samsung",
+]
+writable = ["super", "boot", "dtbo", "prism", "recovery", "cache", "userdata", "metadata", "misc", "vbmeta"]
+
+[releases]
+repository = "Vinylsmith/skyward-fox"
+tag = "dm2q-"
+
+[wipe]
+data_casefold = true
+data_made_here = true
+careful_reset = true
+
+[backup]
+efs = ["efs", "sec_efs", "modemst1", "modemst2", "fsg", "fsc", "mdm1m9kefs1", "mdm1m9kefs2", "mdm1m9kefs3", "mdm1m9kefsc", "omr", "optics"]
+efs_restore = false
+efs_kept = ["persist", "param", "up_param", "persistent", "steady", "keydata", "keyrefuge", "keystore", "spu", "spunvm", "secdata", "devinfo", "ssd"]
+system_images = ["prism"]
+data_whole = true
+data_whole_keys = ["keydata", "keyrefuge", "keystore"]
+computer = true
+
+[selinux]
+permissive = ["recovery", "adbd", "su", "kernel"]
+
+# WLAN: QCA6490-Modul des S23+ (aus deiner lsmod-Ausgabe)
+[wlan]
+modules = ["rfkill", "wlan_firmware_service", "qca_cld3_qca6490"]
+firmware_partition = "apnhlos"
+helpers = [
+    { path = "/vendor/bin/qrtr-ns", args = ["-f"] },
+    { path = "/vendor/bin/cnss-daemon", args = ["-n", "-l"], opens = ["libqti-perfd-client.so"] },
+]
+writes = [
+    { path = "/dev/ipa", value = "1", wait_ms = 1000 },
+    { path = "/sys/kernel/cnss/fs_ready", value = "1", wait_ms = 8000 },
+    { path = "/dev/wlan", value = "ON" },
+]
+power_save = false
+interface = "wlan0"
+supplicant = "/skyward/bin/wpa_supplicant"
+probe = "http://gstatic.com"
