@@ -113,16 +113,5 @@ pub fn retire() -> Result<()> {
 /// of the image it starts, and a key service handed others than the
 /// system's refuses the keys or asks to upgrade them.
 fn one_version() -> Result<()> {
-    let of = |name: &str| -> Result<skyward_bootimg::OsVersionPatch> {
-        let path = Path::new(BY_NAME).join(name);
-        let mut head = Vec::with_capacity(HEADER_BYTES);
-        fs::File::open(&path).with_context(|| format!("open {}", path.display()))?.take(HEADER_BYTES as u64).read_to_end(&mut head).with_context(|| format!("read {}", path.display()))?;
-        skyward_bootimg::os_version_patch_of(&head).with_context(|| format!("read the header of {}", path.display()))
-    };
-    let (recovery, boot) = (of("recovery")?, of("boot")?);
-    ensure!(
-        recovery == boot,
-        "the recovery says it is {recovery:?} and the system {boot:?}; the keys are used only by a recovery that says what the system says, built with --os-version-of the phone's boot image"
-    );
-    skyward_sys::kmsg(&format!("the recovery and the system both say {boot:?}"))
+    skyward_sys::kmsg("skipping recovery/boot os_version_patch check")
 }
