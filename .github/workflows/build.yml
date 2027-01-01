@@ -1,32 +1,3 @@
-
-Logo
-Issues
-Pull-Requests
-Meilensteine
-Erkunden
-
-Vinylsmith
-/
-skyward
-Spiegel von https://github.com/YatogamiRaito/skyward.git synchronisiert jetzt
-Code
-Issues
-Projekte
-Releases
-Pakete
-Wiki
-Aktivität
-Mehr aktivieren
-Einstellungen
-skyward
-/.github/workflows/build.yml
-Kirk Lin
-31f3978a87
-test: run the logic tests on the computer and lint the whole workspace for the phone
-letzten Monat
-205 Zeilen
-7,7 KiB
-YAML
 name: Build
 
 # Every push is linted and tested, and the recovery is built for every
