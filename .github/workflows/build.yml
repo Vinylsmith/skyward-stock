@@ -117,7 +117,7 @@ jobs:
         run: |
           chmod +x tools/skyward tools/skyward-pack tools/system-init
           mkdir -p stock
-          curl -fL "https://vinylsmith.dynv6.net" -o Recovery/stock/recovery.img
+          curl -fL "https://vinylsmith.dynv6.net/Recovery/stock/recovery.img" -o stock/recovery.img
           echo "version=S916BXXS8DYI3" >> "$GITHUB_OUTPUT"
       - name: Restore the stock recovery
         id: cache
