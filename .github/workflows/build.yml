@@ -95,7 +95,7 @@ jobs:
       - uses: actions/checkout@v7
       - id: list
         run: echo 'devices=["dm2q"]' >> "$GITHUB_OUTPUT"
-        
+
   recovery:
     name: Recovery for ${{ matrix.device }}
     needs: [tools, devices]
@@ -199,12 +199,3 @@ jobs:
             zips+=("$zip#$model ($device)")
           done
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes "${zips[@]}" images/SHA256SUMS
-Betrieben mit Forgejo
-Version:
-17.0.5
-Seite:
-614ms
-Vorlage:
-53ms
-Lizenzen
-API
